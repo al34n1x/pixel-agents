@@ -72,32 +72,33 @@ export const SELECTION_BUTTON_GAP_PX = 4;
 export const BUBBLE_FADE_DURATION_SEC = 0.5;
 export const BUBBLE_SITTING_OFFSET_PX = 10;
 export const BUBBLE_VERTICAL_OFFSET_PX = 24;
-export const FALLBACK_FLOOR_COLOR = '#808080';
+export const FALLBACK_FLOOR_COLOR = '#D9D7D2';
 
 // ── Rendering - Overlay Colors (canvas, not CSS) ─────────────
-export const SEAT_OWN_COLOR = 'rgba(0, 127, 212, 0.35)';
+export const SEAT_OWN_COLOR = 'rgba(212, 225, 63, 0.4)';
 export const SEAT_AVAILABLE_COLOR = 'rgba(0, 200, 80, 0.35)';
 export const SEAT_BUSY_COLOR = 'rgba(220, 50, 50, 0.35)';
 export const GRID_LINE_COLOR = 'rgba(255,255,255,0.12)';
 export const VOID_TILE_OUTLINE_COLOR = 'rgba(255,255,255,0.08)';
 export const VOID_TILE_DASH_PATTERN: [number, number] = [2, 2];
-export const GHOST_BORDER_HOVER_FILL = 'rgba(60, 130, 220, 0.25)';
-export const GHOST_BORDER_HOVER_STROKE = 'rgba(60, 130, 220, 0.5)';
+export const GHOST_BORDER_HOVER_FILL = 'rgba(183, 169, 227, 0.25)';
+export const GHOST_BORDER_HOVER_STROKE = 'rgba(183, 169, 227, 0.6)';
 export const GHOST_BORDER_STROKE = 'rgba(255, 255, 255, 0.06)';
 export const GHOST_VALID_TINT = '#00ff00';
 export const GHOST_INVALID_TINT = '#ff0000';
-export const SELECTION_HIGHLIGHT_COLOR = '#007fd4';
-/** --color-danger, --color-accent, --color-shadow (index.css): canvas can't read CSS variables. */
+export const SELECTION_HIGHLIGHT_COLOR = '#D4E13F';
+/** --color-danger, --senpai-indigo, --color-shadow (index.css): canvas can't read CSS variables.
+ *  Rotate stays índigo (not the lima accent) so its white icon keeps its contrast. */
 export const DELETE_BUTTON_BG = '#d14249';
-export const ROTATE_BUTTON_BG = '#6030ff';
-/** Hovered or pressed: a lighter danger red, and --color-accent-bright. */
+export const ROTATE_BUTTON_BG = '#293388';
+/** Hovered or pressed: a lighter danger red, and a lighter índigo (--color-border). */
 export const DELETE_BUTTON_HOVER_BG = '#e3666c';
-export const ROTATE_BUTTON_HOVER_BG = '#746fff';
+export const ROTATE_BUTTON_HOVER_BG = '#3a4399';
 export const BUTTON_ICON_COLOR = '#ffffff';
-export const BUTTON_SHADOW_COLOR = '#0a0a14';
+export const BUTTON_SHADOW_COLOR = '#0e0f24';
 export const CANVAS_FALLBACK_TILE_COLOR = '#444';
 export const CANVAS_ERROR_TILE_COLOR = '#FF00FF';
-export const WALL_COLOR = '#3A3A5C';
+export const WALL_COLOR = '#1A1B3B';
 
 // ── Camera ───────────────────────────────────────────────────
 export const CAMERA_FOLLOW_LERP = 0.1;
@@ -126,17 +127,17 @@ export const GHOST_BORDER_NO_HOVER_TILE = -999;
 export const LAYOUT_EXPORT_FILENAME = 'pixel-agents-layout.json';
 /** MIME type for the exported layout Blob. */
 export const LAYOUT_EXPORT_MIME = 'application/json';
-export const DEFAULT_FLOOR_COLOR: ColorValue = { h: 35, s: 30, b: 15, c: 0 };
-export const DEFAULT_WALL_COLOR: ColorValue = { h: 240, s: 25, b: 0, c: 0 };
+export const DEFAULT_FLOOR_COLOR: ColorValue = { h: 40, s: 10, b: 48, c: -40 };
+export const DEFAULT_WALL_COLOR: ColorValue = { h: 238, s: 39, b: -91, c: -55 };
 export const DEFAULT_NEUTRAL_COLOR: ColorValue = { h: 0, s: 0, b: 0, c: 0 };
 
 // ── Carpets ──────────────────────────────────────────────────
 /** Main (lowest-luminance) color applied to carpets when no per-tile override is set. */
-export const CARPET_DEFAULT_COLOR: ColorValue = { h: 0, s: 71, b: -32, c: 0, colorize: true };
+export const CARPET_DEFAULT_COLOR: ColorValue = { h: 234, s: 54, b: -32, c: 0, colorize: true };
 /** Accent (highest-luminance) color applied to carpets when no per-tile override is set. */
 export const CARPET_DEFAULT_ACCENT_COLOR: ColorValue = {
-  h: 34,
-  s: 64,
+  h: 65,
+  s: 73,
   b: 21,
   c: 0,
   colorize: true,
@@ -147,14 +148,11 @@ export const KEY_CARPET_PICK = 'p';
 // ── Areas (named, colored Directory zones) ───────────────────
 /** Color palette assigned to new Areas in rotation (cycles when more areas exist). */
 export const AREA_DEFAULT_COLORS: readonly string[] = [
-  '#ff6b6b',
-  '#feca57',
-  '#48dbfb',
-  '#1dd1a1',
-  '#5f27cd',
-  '#ff9ff3',
-  '#54a0ff',
-  '#ffa502',
+  '#d4e13f',
+  '#b7a9e3',
+  '#293388',
+  '#efeeec',
+  '#1a1b3b',
 ] as const;
 /** Translucent overlay alpha for area tile fills. */
 export const AREA_OVERLAY_ALPHA = 0.25;
@@ -169,7 +167,7 @@ export const AREA_LABEL_ALPHA = 1.0;
 /** Fallback label color when an area has no color set (shouldn't happen in practice). */
 export const AREA_LABEL_FALLBACK_COLOR = '#ffffff';
 /** Drop-shadow color behind area labels for legibility on light backgrounds. */
-export const AREA_LABEL_SHADOW_COLOR = '#000000';
+export const AREA_LABEL_SHADOW_COLOR = '#1A1B3B';
 /** Drop-shadow alpha behind area labels. */
 export const AREA_LABEL_SHADOW_ALPHA = 0.6;
 
@@ -322,11 +320,11 @@ export const CONTEXT_GAUGE_COLOR_OK = '#44cc44';
 /** The usage bars' yellow (the weekly bar at half or less). */
 export const CONTEXT_GAUGE_COLOR_YELLOW = 'var(--color-status-permission)';
 export const CONTEXT_GAUGE_COLOR_RED = '#ff2222';
-export const CONTEXT_GAUGE_BG = '#222';
+export const CONTEXT_GAUGE_BG = '#1A1B3B';
 
 // ── Agent Teams ─────────────────────────────────────────────
-export const TEAM_LEAD_COLOR = '#ffd700';
-export const TEAM_ROLE_COLOR = '#66aaff';
+export const TEAM_LEAD_COLOR = '#D4E13F';
+export const TEAM_ROLE_COLOR = '#B7A9E3';
 
 // ── Pets ────────────────────────────────────────────────────────
 /** Walking speed in world pixels per second (matches character walk speed visually but slower). */
@@ -424,8 +422,8 @@ export const DIRECTORY_STRIP_TRAILING_EMPTY_PX = 4;
 /** Space between the launch drawer and the edit pencil hanging beside a row. */
 export const LAUNCH_DRAWER_PENCIL_GAP_PX = 4;
 /** The overflow silhouette: a blank character in a dark tone, with "..." over it. */
-export const DIRECTORY_SILHOUETTE_COLOR = '#3a3a54';
-export const DIRECTORY_SILHOUETTE_DOTS_COLOR = '#d0d0e4';
+export const DIRECTORY_SILHOUETTE_COLOR = '#2e3270';
+export const DIRECTORY_SILHOUETTE_DOTS_COLOR = '#EFEEEC';
 /** The "..." on it, in sprite pixels: three 2px dots 1px apart (columns 5–12),
  *  centred on the blank head (columns 2–15). */
 export const DIRECTORY_SILHOUETTE_DOT_PX = 2;
@@ -458,25 +456,25 @@ export const TERMINAL_OSC52_MAX_BASE64_CHARS = 4_000_000;
 
 /** xterm theme, matched to the office palette (index.css :root). */
 export const TERMINAL_THEME = {
-  background: '#181828',
-  foreground: 'rgba(255, 255, 255, 0.9)',
-  cursor: '#6030ff',
-  cursorAccent: '#181828',
-  selectionBackground: 'rgba(96, 48, 255, 0.4)',
-  black: '#1e1e2e',
+  background: '#1A1B3B',
+  foreground: '#EFEEEC',
+  cursor: '#D4E13F',
+  cursorAccent: '#1A1B3B',
+  selectionBackground: 'rgba(183, 169, 227, 0.4)',
+  black: '#20224a',
   red: '#d14249',
   green: '#89d185',
   yellow: '#cca700',
   blue: '#3794ff',
-  magenta: '#746fff',
+  magenta: '#B7A9E3',
   cyan: '#4ad9d9',
-  white: 'rgba(255, 255, 255, 0.9)',
-  brightBlack: '#4a4a6a',
+  white: '#EFEEEC',
+  brightBlack: '#3a4399',
   brightRed: '#ff6b72',
   brightGreen: '#a8e5a4',
-  brightYellow: '#ffd700',
+  brightYellow: '#D4E13F',
   brightBlue: '#66aaff',
-  brightMagenta: '#a29bff',
+  brightMagenta: '#d3c9f0',
   brightCyan: '#7fe8e8',
   brightWhite: '#ffffff',
 } as const;
@@ -702,14 +700,14 @@ export const CHARACTER_BLINK_FIRST_MS = 2500;
  *  CSS tokens, so the ones that match a token repeat its value (named alongside). */
 export const CHARACTER_EDITOR_COLORS = {
   /** = --color-bg-thumb */
-  checkerLight: '#2a2a3a',
-  checkerDark: '#232334',
+  checkerLight: '#2e3270',
+  checkerDark: '#272a63',
   grid: 'rgba(255, 255, 255, 0.07)',
   hover: '#ffffff',
   /** Marks a frame that has edits on the sheet (= --color-warning). */
   edited: '#ff8d14',
   /** Outlines the frame being edited on the sheet (= --color-accent-bright). */
-  frame: '#746fff',
+  frame: '#e2ec74',
 } as const;
 /** The pencil's colour when a piece has none of its own. */
 export const CHARACTER_PAINT_FALLBACK = '#000000';
@@ -808,9 +806,11 @@ export const USAGE_BARS_LEFT_PX = 8 + 40 + 8;
 export const LOADING_ZOOM = 5;
 export const LOADING_ZOOM_DESKTOP = 3;
 /** The loading screen's background: the dark room the scene's floor fades into. */
-export const LOADING_SCREEN_BG = '#000000';
-/** The scene's floor: the office's wood planks in the default layout's colour (colorize). */
-export const LOADING_FLOOR_COLOR = { h: 25, s: 48, b: -43, c: -88 } as const;
+export const LOADING_SCREEN_BG = '#1A1B3B';
+/** The scene's floor: the office floor in the default layout's colour, Senpai gris cálido (colorize). */
+export const LOADING_FLOOR_COLOR = { h: 40, s: 10, b: 48, c: -40 } as const;
+/** The scene's chairs: Senpai lila (colorize). */
+export const LOADING_CHAIR_COLOR = { h: 254, s: 51, b: 60, c: 0, colorize: true } as const;
 /** How far the floor's vignette darkens it into the background, at its edge (0-1). */
 export const LOADING_VIGNETTE_DARKEST = 0.6;
 /** Gradient stops along the floor's fade and vignette (both eased). */
@@ -877,3 +877,9 @@ export const MUSIC_VERSION_GAP_PX = 6;
 export const VERSION_LABEL_BOTTOM_PX = 10;
 /** The update notice / changelog tooltip, this far above the label's spot. */
 export const VERSION_NOTICE_ABOVE_PX = 34;
+
+// ── Senpai brand ─────────────────────────────────────────────
+/** The logo's width on screen: the brand manual's minimum for the horizontal logo. */
+export const SENPAI_LOGO_WIDTH_PX = 180;
+/** The logo's distance from the office's top and right edges. */
+export const SENPAI_LOGO_INSET_PX = 20;

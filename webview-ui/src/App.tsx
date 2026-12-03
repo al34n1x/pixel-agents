@@ -12,6 +12,7 @@ import { EditActionBar } from './components/EditActionBar.js';
 import { IntroBubble } from './components/IntroBubble.js';
 import { LoadingScene } from './components/LoadingScene.js';
 import { MigrationNotice } from './components/MigrationNotice.js';
+import { OfficeSenpaiLogo } from './components/SenpaiLogo.js';
 import { SettingsModal } from './components/SettingsModal.js';
 import { TerminalDrawer } from './components/TerminalDrawer.js';
 import { TerminalHideRibbon } from './components/TerminalHideRibbon.js';
@@ -584,6 +585,9 @@ function App() {
             />
           )}
 
+          {/* Senpai Academy's logo, top-right (desktop; the phone has no room beside the status pill) */}
+          {!isMobile && <OfficeSenpaiLogo />}
+
           {/* Vignette overlay */}
           <div
             className="absolute inset-0 pointer-events-none"
@@ -596,7 +600,7 @@ function App() {
 
           {showRotateHint && (
             <div
-              className="absolute left-1/2 -translate-x-1/2 z-11 bg-accent-bright text-white text-sm py-3 px-8 rounded-none border-2 border-accent shadow-pixel pointer-events-none whitespace-nowrap"
+              className="absolute left-1/2 -translate-x-1/2 z-11 bg-accent-bright text-text-on-accent text-sm py-3 px-8 rounded-none border-2 border-accent shadow-pixel pointer-events-none whitespace-nowrap"
               style={{ top: editor.isDirty ? 64 : 8 }}
             >
               Rotate (R)
@@ -898,7 +902,7 @@ function App() {
           <div className="text-center">
             <button
               onClick={() => setIsHooksInfoOpen(false)}
-              className="py-4 px-20 text-lg bg-accent text-white border-2 border-accent rounded-none cursor-pointer shadow-pixel"
+              className="py-4 px-20 text-lg bg-accent text-text-on-accent border-2 border-accent rounded-none cursor-pointer shadow-pixel"
             >
               Got it
             </button>

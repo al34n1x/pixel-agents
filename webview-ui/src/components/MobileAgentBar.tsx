@@ -127,7 +127,7 @@ export function MobileAgentBar({
               style={{ width: AGENT_CARD_HEIGHT_PX, height: AGENT_CARD_HEIGHT_PX }}
               className={`flex items-center justify-center border-2 rounded-none select-none ${
                 canLaunch
-                  ? 'bg-accent border-accent text-white cursor-pointer active:bg-accent-bright'
+                  ? 'bg-accent border-accent text-text-on-accent cursor-pointer active:bg-accent-bright'
                   : 'bg-btn-bg border-border text-text-muted cursor-default opacity-(--btn-disabled-opacity)'
               }`}
             >
@@ -145,7 +145,7 @@ export function MobileAgentBar({
                 style={{ width: ROSTER_ARROW_WIDTH_PX, height: AGENT_CARD_HEIGHT_PX }}
                 className={`flex items-center justify-center border-2 border-l-bg/40 rounded-none select-none cursor-pointer ${
                   canLaunch
-                    ? 'bg-accent border-accent text-white active:bg-accent-bright'
+                    ? 'bg-accent border-accent text-text-on-accent active:bg-accent-bright'
                     : 'bg-btn-bg border-border text-text-muted'
                 }`}
               >

@@ -8,31 +8,78 @@
   src: url('/fonts/FSPixelSansUnicode-Regular.ttf') format('truetype');
 }
 
+/* Senpai brand type (Manual de marca 2026/27): Montserrat for every text, Senpai Font for
+   headlines. Montserrat ships with the app (SIL OFL, public/fonts/Montserrat-OFL.txt).
+   size-adjust scales it to the pixel font's metrics, so the type scale below (tuned for
+   FS Pixel Sans) and every layout keep their sizes. */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 66%;
+  src: url('/fonts/montserrat-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 66%;
+  src: url('/fonts/montserrat-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+/* Senpai Font is the brand's own face and is not redistributed here: it is used when it is
+   installed on the machine, and headlines fall back to Montserrat Bold otherwise. */
+@font-face {
+  font-family: 'Senpai Font';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 66%;
+  src: local('Senpai Font'), local('SenpaiFont');
+}
+
 :root {
-  /* Core palette */
-  --color-bg: #1e1e2e;
-  --color-bg-dark: #181828;
-  --color-bg-thumb: #2a2a3a;
-  --color-border: #4a4a6a;
-  --color-accent: #6030ff;
-  --color-accent-bright: #746fff;
+  /* Senpai brand palette (Manual de marca 2026/27) */
+  --senpai-noche: #1a1b3b;
+  --senpai-indigo: #293388;
+  --senpai-lima: #d4e13f;
+  --senpai-lila: #b7a9e3;
+  --senpai-gris: #efeeec;
+  --senpai-carbon: #18191c;
+
+  /* Core palette: azul noche base, índigo surfaces, lima accent */
+  --color-bg: #20224a;
+  --color-bg-dark: var(--senpai-noche);
+  --color-bg-thumb: #2e3270;
+  --color-border: #3a4399;
+  --color-accent: var(--senpai-lima);
+  --color-accent-bright: #e2ec74;
 
   /* Raised panels (the Characters view's panes) and their hovered items */
-  --color-panel: #252538;
-  --color-panel-hover: #33334a;
+  --color-panel: #23265a;
+  --color-panel-hover: var(--senpai-indigo);
 
-  /* Text */
-  --color-text: rgba(255, 255, 255, 0.9);
-  --color-text-muted: rgba(255, 255, 255, 0.5);
+  /* Text: gris cálido on azul noche; lila for secondary text (7.8:1) */
+  --color-text: var(--senpai-gris);
+  --color-text-muted: var(--senpai-lila);
   /* Opaque text for the Characters view, which draws over varied panes */
-  --color-text-solid: #e6e6ee;
-  --color-text-muted-solid: #8a8aa6;
-  --color-text-on-accent: #ffffff;
+  --color-text-solid: var(--senpai-gris);
+  --color-text-muted-solid: var(--senpai-lila);
+  /* On lima, text is always azul noche */
+  --color-text-on-accent: var(--senpai-noche);
 
   /* Buttons */
-  --color-btn-bg: rgb(53, 52, 69);
-  --color-btn-hover: rgb(78, 75, 104);
-  --color-active-bg: rgb(44, 43, 109);
+  --color-btn-bg: #272a63;
+  --color-btn-hover: var(--senpai-indigo);
+  --color-active-bg: var(--senpai-indigo);
 
   /* Semantic */
   --color-reset-text: #ecc;
@@ -40,22 +87,22 @@
   --color-warning: #ff8d14;
 
   /* Status */
-  --color-status-permission: #cca700;
-  --color-status-active: #3794ff;
+  --color-status-permission: var(--senpai-lima);
+  --color-status-active: var(--senpai-lila);
   /* The 5-hour usage bar at half or less (blue → this purple → red). */
-  --color-usage-five-hour-warn: #9a4ce8;
+  --color-usage-five-hour-warn: #8f7fd0;
   --color-status-success: #89d185;
   --color-status-error: var(--color-danger);
 
   /* The character preview's room: checkered floor, wall and its seams, figure shadows */
-  --color-preview-floor: #3a3550;
-  --color-preview-floor-alt: #34304a;
-  --color-preview-wall: #2b2942;
-  --color-preview-wall-seam: #25233a;
-  --color-figure-shadow: rgba(10, 10, 20, 0.45);
+  --color-preview-floor: #d9d7d2;
+  --color-preview-floor-alt: #cfccc6;
+  --color-preview-wall: var(--senpai-noche);
+  --color-preview-wall-seam: #14152e;
+  --color-figure-shadow: rgba(26, 27, 59, 0.35);
 
   /* Shadow */
-  --color-shadow: #0a0a14;
+  --color-shadow: #0e0f24;
   --shadow-pixel: 2px 2px 0px var(--color-shadow);
   /* A pressed button: half the offset, as if pushed into its shadow */
   --shadow-pixel-pressed: 1px 1px 0px var(--color-shadow);
@@ -63,6 +110,12 @@
      floor edge and the phone dock's top edge */
   --shadow-ledge-down: 0 4px 0 var(--color-shadow);
   --shadow-ledge-up: 0 -4px 0 var(--color-shadow);
+
+  /* The brand's pixel cursor (white arrow, azul noche outline) */
+  --cursor-senpai:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='25' viewBox='0 0 12 19' shape-rendering='crispEdges'%3E%3Cpath d='M1 1v15h1v-1h1v-1h1v-1h1v2h1v2h1v1h2v-1h1v-2h-1v-2h-1v-2h3v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1z' fill='%23FFFFFF' stroke='%231A1B3B' stroke-width='1'/%3E%3C/svg%3E")
+      1 1,
+    default;
 
   /* Non-utility values */
   --vignette: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
@@ -73,7 +126,8 @@
   /* 1px base so Tailwind spacing maps directly to pixels (pixel-art project) */
   --spacing: 1px;
 
-  --font-pixel: 'FS Pixel Sans', sans-serif;
+  --font-pixel: 'Montserrat', 'FS Pixel Sans', Arial, sans-serif;
+  --font-display: 'Senpai Font', 'Montserrat', Arial, sans-serif;
 
   /* Text sizes (pixel-art scale, base = 22px) */
   --text-*: initial;
@@ -96,6 +150,7 @@
   --color-accent: var(--color-accent);
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
+  --color-text-on-accent: var(--color-text-on-accent);
   --color-btn-bg: var(--color-btn-bg);
   --color-btn-hover: var(--color-btn-hover);
   --color-active-bg: var(--color-active-bg);
@@ -130,6 +185,19 @@
 
   * {
     @apply font-pixel;
+  }
+
+  html {
+    cursor: var(--cursor-senpai);
+  }
+
+  /* Headlines: Senpai Font (Montserrat Bold when it is not installed), spacing 0 */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0;
   }
 }
 
@@ -195,7 +263,7 @@
 
   /* Terminal content must be monospace: Claude Code is a full-screen TUI, and a
      proportional face breaks its column alignment. The base layer's
-     `* { font-pixel }` applies FS Pixel Sans to every element -- including the
+     `* { font-pixel }` applies the UI font (Montserrat) to every element -- including the
      span xterm renders each cell into -- which overrides what xterm sets on its
      own container. Re-assert the mono stack here (components layer beats base,
      and `.xterm *` outranks `*`).

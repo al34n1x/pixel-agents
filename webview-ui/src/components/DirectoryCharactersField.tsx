@@ -61,7 +61,7 @@ export function DirectoryCharactersField({
                 aria-pressed={order === o}
                 className={`text-xs py-1 px-4 border-2 rounded-none cursor-pointer ${
                   order === o
-                    ? 'bg-accent border-accent text-text'
+                    ? 'bg-accent border-accent text-text-on-accent'
                     : 'bg-transparent border-border text-text-muted hover:text-text'
                 }`}
               >

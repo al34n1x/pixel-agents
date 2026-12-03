@@ -113,8 +113,8 @@ export function ColorPicker({
             >
               <span className="text-sm text-text-muted w-64 shrink-0">Colorize</span>
               <span
-                className={`w-18 h-18 border-2 border-border inline-flex items-center justify-center text-2xs leading-none text-text shrink-0 ${
-                  value.colorize ? 'bg-accent' : 'bg-bg'
+                className={`w-18 h-18 border-2 border-border inline-flex items-center justify-center text-2xs leading-none shrink-0 ${
+                  value.colorize ? 'bg-accent text-text-on-accent' : 'bg-bg text-text'
                 }`}
               >
                 {value.colorize ? 'x' : ''}

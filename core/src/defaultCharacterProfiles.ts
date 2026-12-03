@@ -2,7 +2,9 @@ import { CHARACTER_PROFILE_VERSION, type CharacterProfile } from './characterPro
 
 /**
  * The six characters a new office starts with: the original bundled cast, rebuilt
- * from wardrobe parts (part ids and colourways are the wardrobe manifest's).
+ * from wardrobe parts (part ids and colourways are the wardrobe manifest's), dressed in
+ * the Senpai brand palette: azul noche #1A1B3B, índigo #293388, lima #D4E13F,
+ * lila #B7A9E3 and gris cálido #EFEEEC (colorize values tuned to each part's art).
  */
 const CAST: readonly Omit<CharacterProfile, 'v'>[] = [
   {
@@ -15,9 +17,10 @@ const CAST: readonly Omit<CharacterProfile, 'v'>[] = [
     shoes: 'boots',
     full: 'business_suit',
     colors: {
+      full: { h: 238, s: 39, b: -15, c: 0, colorize: true },
       hair: { h: 29, s: 42, b: -18, c: 6, colorize: true },
       shoes: { h: 0, s: 0, b: 0, c: 0, palette: 'Black' },
-      pants: { h: 207, s: 75, b: -19, c: -4, colorize: true },
+      pants: { h: 234, s: 54, b: -18, c: 0, colorize: true },
     },
   },
   {
@@ -29,7 +32,7 @@ const CAST: readonly Omit<CharacterProfile, 'v'>[] = [
     hair: 'long',
     full: 'dress',
     colors: {
-      full: { h: 0, s: 0, b: 0, c: 0, palette: 'Black' },
+      full: { h: 234, s: 54, b: -15, c: 0, colorize: true },
       hair: { h: 28, s: 55, b: 8, c: 15, colorize: true },
     },
   },
@@ -45,8 +48,8 @@ const CAST: readonly Omit<CharacterProfile, 'v'>[] = [
     colors: {
       hair: { h: 24, s: 54, b: -57, c: -57, colorize: true },
       shoes: { h: 0, s: 0, b: 0, c: 0, palette: 'Black' },
-      top: { h: 347, s: 0, b: 93, c: 93, colorize: true },
-      pants: { h: 207, s: 75, b: -19, c: -4, colorize: true },
+      top: { h: 65, s: 73, b: 27, c: 0, colorize: true },
+      pants: { h: 238, s: 39, b: -55, c: 0, colorize: true },
     },
   },
   {
@@ -59,9 +62,9 @@ const CAST: readonly Omit<CharacterProfile, 'v'>[] = [
     top: 'long_sleeved_shirt',
     pants: 'shorts',
     colors: {
-      pants: { h: 16, s: 17, b: 36, c: 40, colorize: true },
+      pants: { h: 40, s: 9, b: 80, c: 0, colorize: true },
       hair: { h: 12, s: 12, b: 72, c: -25, colorize: true },
-      top: { h: 347, s: 0, b: 93, c: 93, colorize: true },
+      top: { h: 254, s: 51, b: 70, c: 0, colorize: true },
       skin: { h: 0, s: 0, b: 0, c: 0, palette: 'Tan' },
     },
   },
@@ -75,9 +78,9 @@ const CAST: readonly Omit<CharacterProfile, 'v'>[] = [
     top: 'long_sleeved_shirt',
     pants: 'shorts',
     colors: {
-      top: { h: 4, s: 55, b: 6, c: 1, colorize: true },
+      top: { h: 234, s: 54, b: -16, c: 0, colorize: true },
       hair: { h: 9, s: 5, b: -72, c: -79, colorize: true },
-      pants: { h: 7, s: 2, b: -70, c: -69, colorize: true },
+      pants: { h: 238, s: 39, b: -55, c: 0, colorize: true },
       skin: { h: 0, s: 0, b: 0, c: 0, palette: 'Pale' },
     },
   },
@@ -92,11 +95,11 @@ const CAST: readonly Omit<CharacterProfile, 'v'>[] = [
     pants: 'low_cut_jeans',
     shoes: 'sneakers',
     colors: {
-      top: { h: 2, s: 75, b: -28, c: -10, colorize: true },
-      jacket: { h: 0, s: 0, b: 0, c: 0, palette: 'Original' },
+      top: { h: 65, s: 73, b: 27, c: 0, colorize: true },
+      jacket: { h: 238, s: 39, b: -62, c: 0, colorize: true },
       hair: { h: 9, s: 5, b: -72, c: -79, colorize: true },
       shoes: { h: 0, s: 0, b: 0, c: 0, palette: 'White' },
-      pants: { h: 227, s: 29, b: -34, c: -24, colorize: true },
+      pants: { h: 234, s: 54, b: -20, c: 0, colorize: true },
       skin: { h: 0, s: 0, b: 0, c: 0, palette: 'Dark' },
     },
   },
