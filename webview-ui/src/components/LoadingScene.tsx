@@ -26,6 +26,7 @@ import {
   loadingSceneAt,
   type SceneCast,
 } from './loadingSceneLayout.js';
+import { SenpaiLogo } from './SenpaiLogo.js';
 
 const faded = new WeakMap<SpriteData, Map<string, HTMLCanvasElement>>();
 
@@ -186,6 +187,7 @@ export function LoadingScene() {
       className="w-full h-full flex flex-col items-center justify-center gap-16"
       style={{ background: LOADING_SCREEN_BG }}
     >
+      <SenpaiLogo />
       {art && cast && (
         <canvas
           ref={canvasRef}

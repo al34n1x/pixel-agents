@@ -877,3 +877,9 @@ export const MUSIC_VERSION_GAP_PX = 6;
 export const VERSION_LABEL_BOTTOM_PX = 10;
 /** The update notice / changelog tooltip, this far above the label's spot. */
 export const VERSION_NOTICE_ABOVE_PX = 34;
+
+// ── Senpai brand ─────────────────────────────────────────────
+/** The logo's width on screen: the brand manual's minimum for the horizontal logo. */
+export const SENPAI_LOGO_WIDTH_PX = 180;
+/** The logo's distance from the office's top and right edges. */
+export const SENPAI_LOGO_INSET_PX = 20;

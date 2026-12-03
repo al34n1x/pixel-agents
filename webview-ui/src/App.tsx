@@ -12,6 +12,7 @@ import { EditActionBar } from './components/EditActionBar.js';
 import { IntroBubble } from './components/IntroBubble.js';
 import { LoadingScene } from './components/LoadingScene.js';
 import { MigrationNotice } from './components/MigrationNotice.js';
+import { OfficeSenpaiLogo } from './components/SenpaiLogo.js';
 import { SettingsModal } from './components/SettingsModal.js';
 import { TerminalDrawer } from './components/TerminalDrawer.js';
 import { TerminalHideRibbon } from './components/TerminalHideRibbon.js';
@@ -583,6 +584,9 @@ function App() {
               mobile={isMobile}
             />
           )}
+
+          {/* Senpai Academy's logo, top-right (desktop; the phone has no room beside the status pill) */}
+          {!isMobile && <OfficeSenpaiLogo />}
 
           {/* Vignette overlay */}
           <div
