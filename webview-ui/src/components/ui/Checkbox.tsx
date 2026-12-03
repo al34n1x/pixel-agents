@@ -47,7 +47,7 @@ export function Checkbox({
     >
       <span>{label}</span>
       <span
-        className={`w-14 h-14 border-2 border-white/50 rounded-none shrink-0 flex items-center justify-center text-2xs pl-1.5 pb-4 leading-none text-white ${checked ? 'bg-accent' : 'bg-transparent'}`}
+        className={`w-14 h-14 border-2 border-white/50 rounded-none shrink-0 flex items-center justify-center text-2xs pl-1.5 pb-4 leading-none ${checked ? 'bg-accent text-text-on-accent' : 'bg-transparent text-white'}`}
       >
         {checked ? 'x' : ''}
       </span>

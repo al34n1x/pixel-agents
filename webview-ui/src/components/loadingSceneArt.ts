@@ -23,7 +23,7 @@ import tableUrl from '../../public/assets/furniture/TABLE_FRONT/TABLE_FRONT.png?
 import catUrl from '../../public/assets/pets/gitcat/pet.png?inline';
 import { decodePng } from '../characters/loadWardrobe.js';
 import type { Rgba } from '../characters/wardrobe.js';
-import { LOADING_FLOOR_COLOR } from '../constants.js';
+import { LOADING_CHAIR_COLOR, LOADING_FLOOR_COLOR } from '../constants.js';
 import { colorizeSprite } from '../office/colorize.js';
 import type { SpriteData } from '../office/types.js';
 
@@ -74,10 +74,13 @@ export function loadLoadingArt(): Promise<LoadingArt> {
         PET_FRAME_H,
       ),
     );
-    const [table, pcBack, pcFront, pcSide, chairFront, chairBack, chairSide] = await Promise.all(
+    const [table, pcBack, pcFront, pcSide, ...chairs] = await Promise.all(
       [tableUrl, pcBackUrl, pcFrontUrl, pcSideUrl, chairFrontUrl, chairBackUrl, chairSideUrl].map(
         sprite,
       ),
+    );
+    const [chairFront, chairBack, chairSide] = chairs.map((c) =>
+      colorizeSprite(c, LOADING_CHAIR_COLOR),
     );
     const floor = colorizeSprite(await sprite(floorUrl), LOADING_FLOOR_COLOR);
     return {

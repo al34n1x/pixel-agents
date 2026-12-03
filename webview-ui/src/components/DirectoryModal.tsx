@@ -191,7 +191,7 @@ export function DirectoryModal({
                     aria-pressed={selected}
                     className={`text-sm py-2 px-4 border-2 rounded-none cursor-pointer ${
                       selected
-                        ? 'bg-accent border-accent text-text'
+                        ? 'bg-accent border-accent text-text-on-accent'
                         : 'bg-transparent border-border text-text-muted hover:text-text'
                     }`}
                   >

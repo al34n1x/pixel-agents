@@ -90,7 +90,7 @@
 }
 .chv-seg button[aria-pressed='true'] {
   background: var(--color-active-bg);
-  color: var(--color-text-on-accent);
+  color: var(--color-text-solid);
 }
 
 /* ── Stage ───────────────────────────────────────────────── */
@@ -329,7 +329,7 @@
   padding: 0;
 }
 .chv-sw[aria-pressed='true'] {
-  outline: 2px solid var(--color-text-on-accent);
+  outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
 .chv-sw-text {

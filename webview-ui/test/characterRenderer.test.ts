@@ -78,18 +78,19 @@ const legacyFrames = (sheet: Uint8ClampedArray) => {
 
 describe('CharacterRenderer', () => {
   // Pinned against the wardrobe artifact's renderer (v126), which drew these pixel for pixel
-  // (Aura since moved to the Bust body; Bob since given the Bust's Dark skin on the head).
+  // (Aura since moved to the Bust body; Bob since given the Bust's Dark skin on the head;
+  // the whole cast since recoloured in the Senpai brand palette).
   // The artifact drew 7 frames a row: the seated frame is checked below.
   it('draws the six default characters exactly', () => {
     expect(DEFAULT_CHARACTER_PROFILES.map((p) => hash(legacyFrames(renderer.buildSheet(p)))))
       .toMatchInlineSnapshot(`
         [
-          "5403cbdf31985b24",
-          "162d0d6af0731950",
-          "9bf485a05dca9247",
-          "7e83d17e6ac256f7",
-          "9c426783c1a3c874",
-          "f01fb7d82cbb79e4",
+          "8f8af73ff3b95fa9",
+          "49b777d6f6f1e3c4",
+          "bb5df39331aef563",
+          "ab8ecd2a4f864985",
+          "b590002638a7320d",
+          "c9a70bb33fb7647f",
         ]
       `);
   });

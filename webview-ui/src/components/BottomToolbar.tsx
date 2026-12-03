@@ -163,7 +163,7 @@ export function BottomToolbar({
                 onClick={drawerHover.press}
                 aria-label="New agent"
                 title="Launch agent"
-                className={`${LAUNCH_SQUARE} press-juice border-accent text-white cursor-pointer ${isDrawerOpen ? 'bg-accent-bright' : 'bg-accent hover:bg-accent-bright'}`}
+                className={`${LAUNCH_SQUARE} press-juice border-accent text-text-on-accent cursor-pointer ${isDrawerOpen ? 'bg-accent-bright' : 'bg-accent hover:bg-accent-bright'}`}
               >
                 {/* A quarter turn while its drawer is open (a + looks the
                     same either way, so it rests crisp). */}
@@ -206,7 +206,7 @@ export function BottomToolbar({
             style={{ width: ROSTER_ARROW_WIDTH_PX }}
             className={`h-52 press-juice flex items-center justify-center border-2 border-l-bg/40 rounded-none select-none cursor-pointer ${
               canLaunch
-                ? `border-accent text-white ${menus.isRosterOpen || isCharactersOpen ? 'bg-accent-bright' : 'bg-accent hover:bg-accent-bright'}`
+                ? `border-accent text-text-on-accent ${menus.isRosterOpen || isCharactersOpen ? 'bg-accent-bright' : 'bg-accent hover:bg-accent-bright'}`
                 : 'bg-btn-bg border-border text-text-muted'
             }`}
           >

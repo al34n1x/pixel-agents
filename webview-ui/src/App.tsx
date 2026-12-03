@@ -596,7 +596,7 @@ function App() {
 
           {showRotateHint && (
             <div
-              className="absolute left-1/2 -translate-x-1/2 z-11 bg-accent-bright text-white text-sm py-3 px-8 rounded-none border-2 border-accent shadow-pixel pointer-events-none whitespace-nowrap"
+              className="absolute left-1/2 -translate-x-1/2 z-11 bg-accent-bright text-text-on-accent text-sm py-3 px-8 rounded-none border-2 border-accent shadow-pixel pointer-events-none whitespace-nowrap"
               style={{ top: editor.isDirty ? 64 : 8 }}
             >
               Rotate (R)
@@ -898,7 +898,7 @@ function App() {
           <div className="text-center">
             <button
               onClick={() => setIsHooksInfoOpen(false)}
-              className="py-4 px-20 text-lg bg-accent text-white border-2 border-accent rounded-none cursor-pointer shadow-pixel"
+              className="py-4 px-20 text-lg bg-accent text-text-on-accent border-2 border-accent rounded-none cursor-pointer shadow-pixel"
             >
               Got it
             </button>
